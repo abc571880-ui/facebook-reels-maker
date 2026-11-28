@@ -8,7 +8,7 @@ const TOPIC_WORDS_AR = ["مدخراتك","فلوسك","ثروتك","ميزاني
 const HOOK_ENDS_EN = ["in 2026","while you sleep","with $100","in 7 days","from home","with no experience","before 30","that everyone ignores","that actually works"];
 const HOOK_ENDS_AR = ["بـ 2026","وانت نايم","بـ 100$","بـ 7 أيام","من البيت","بدون خبرة","قبل الـ 30","الكل بيطنشها","اللي بتشتغل فعلاً"];
 
-// ===== 🔥 هوكات فيرال - بتجيب ملايين =====
+// ===== 🔥 هوكات فيرال =====
 const VIRAL_HOOKS = [
   { id: "loop1", type: "🔁 Loop", textEn: "This is the dumbest thing I did with my money...", textAr: "هاد أغبى شي عملتو بفلوسي...", tip: "Loop: آخر جملة = أول جملة" },
   { id: "loop2", type: "🔁 Loop", textEn: "I lost $1000 doing this - don't do it", textAr: "خسرت 1000$ بعمل هاد - لا تعملو", tip: "Loop: بلش بالخسارة" },
@@ -158,6 +158,19 @@ function getTipsForTopic(topic: string, isEnglish: boolean) {
   return [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
 }
 
+// ===== تقسيم النص لـ 3 أسطر - بيصلح الهوكات الطويلة =====
+function splitToLines(text: string, maxLen: number) {
+  const words = text.split(" ");
+  let lines: string[] = []; let cur = "";
+  words.forEach(w => {
+    const test = (cur + " " + w).trim();
+    if (test.length > maxLen) { if (cur) lines.push(cur); cur = w; }
+    else cur = test;
+  });
+  if (cur) lines.push(cur);
+  return lines.slice(0, 3);
+}
+
 export default function Home() {
   const [niche, setNiche] = useState("money");
   const [country, setCountry] = useState("USA");
@@ -285,6 +298,7 @@ export default function Home() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  // ===== تحميل الصورة - مصلح 3 أسطر =====
   const downloadPhoto = async () => {
     if (downloading) return;
     setDownloading(true);
@@ -302,16 +316,12 @@ export default function Home() {
       grad.addColorStop(1, "rgba(0,0,0,0.65)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1350);
-      const words = selectedTopic.split(" ");
-      let lines: string[] = []; let cur = "";
-      words.forEach(w => {
-        const test = (cur + " " + w).trim();
-        if (test.length > 22) { if (cur) lines.push(cur); cur = w; }
-        else cur = test;
-      });
-      if (cur) lines.push(cur);
-      lines = lines.slice(0, 2);
-      const boxH = lines.length * 68 + 60;
+
+      const maxLen = selectedTopic.length > 45 ? 18 : 22;
+      const lines = splitToLines(selectedTopic, maxLen);
+      const fontSize = lines.length >= 3 || selectedTopic.length > 45 ? 44 : 52;
+      const lineH = fontSize + 16;
+      const boxH = lines.length * lineH + 60;
       const boxY = 1350 - boxH - 80;
       ctx.fillStyle = "#000000";
       ctx.fillRect(40, boxY, 1000, boxH);
@@ -319,9 +329,9 @@ export default function Home() {
       ctx.lineWidth = 3;
       ctx.strokeRect(40, boxY, 1000, boxH);
       ctx.textAlign = "center";
-      ctx.font = "900 52px Arial, sans-serif";
+      ctx.font = `900 ${fontSize}px Arial, sans-serif`;
       lines.forEach((line, i) => {
-        const y = boxY + 78 + i * 68;
+        const y = boxY + (fontSize + 26) + i * lineH;
         ctx.strokeStyle = "#000000";
         ctx.lineWidth = 8;
         ctx.lineJoin = "round";
@@ -332,7 +342,7 @@ export default function Home() {
       });
       ctx.fillStyle = "#FFFFFF";
       ctx.font = "700 26px Arial, sans-serif";
-      ctx.fillText("@ yourpage  •  Save this 📌", 540, 1310);
+      ctx.fillText("Save this  •  @ yourpage", 540, 1310);
       const url = canvas.toDataURL("image/jpeg", 0.95);
       const a = document.createElement("a");
       a.href = url; a.download = `photo-${Date.now()}.jpg`;
@@ -363,16 +373,7 @@ export default function Home() {
         grad.addColorStop(1, "rgba(0,0,0,0.55)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, 1080, 1920);
-        const words = selectedTopic.split(" ");
-        let lines: string[] = [];
-        let cur = "";
-        words.forEach(w => {
-          const test = (cur + " " + w).trim();
-          if (test.length > 20) { if (cur.trim()) lines.push(cur.trim()); cur = w; }
-          else cur = test;
-        });
-        if (cur.trim()) lines.push(cur.trim());
-        if (lines.length > 3) lines = lines.slice(0, 3);
+        const lines = splitToLines(selectedTopic, 20);
         const titleHeight = lines.length * 84 + 56;
         ctx.fillStyle = "#000000";
         ctx.fillRect(40, 170, 1000, titleHeight);
@@ -441,7 +442,7 @@ export default function Home() {
         ctx.fillStyle = "#FFFFFF";
         ctx.textAlign = "center";
         ctx.font = "700 28px Arial, sans-serif";
-        ctx.fillText("@ yourpage  •  Follow for more", 540, 1862);
+        ctx.fillText("Follow for more  •  @ yourpage", 540, 1862);
         ctx.fillStyle = "rgba(255,255,255,0.25)";
         ctx.fillRect(0, 1910, 1080, 10);
         ctx.fillStyle = "#FFFFFF";
@@ -478,6 +479,9 @@ export default function Home() {
 
   const filteredViral = viralFilter === "الكل" ? VIRAL_HOOKS : VIRAL_HOOKS.filter(h => h.type === viralFilter);
   const viralTypes = ["الكل", ...Array.from(new Set(VIRAL_HOOKS.map(h => h.type)))];
+
+  // معاينة الصورة - خط أصغر للهوك الطويل
+  const previewLines = selectedTopic ? splitToLines(selectedTopic, selectedTopic.length > 45 ? 18 : 22) : [];
 
   return (
     <div className="min-h-screen bg-[#111111] flex justify-center">
@@ -611,9 +615,9 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
                     <div className="bg-black border border-white rounded-2xl p-3 shadow-xl">
-                      <p dir={isEnglish ? "ltr" : "rtl"} className="text-white font-black text-[17px] leading-tight text-center [text-shadow:0_2px_6px_rgba(0,0,0,1)]">{selectedTopic}</p>
+                      <p dir={isEnglish ? "ltr" : "rtl"} className={`text-white font-black leading-tight text-center [text-shadow:0_2px_6px_rgba(0,0,0,1)] ${selectedTopic.length > 45 ? "text-[14px]" : "text-[17px]"}`}>{selectedTopic}</p>
                     </div>
-                    <p className="text-center text-[10px] text-white font-bold mt-2 [text-shadow:0_1px_3px_rgba(0,0,0,1)]">@ yourpage • Save this 📌</p>
+                    <p dir="ltr" className="text-center text-[10px] text-white font-bold mt-2 [text-shadow:0_1px_3px_rgba(0,0,0,1)]">Save this 📌 • @ yourpage</p>
                   </div>
                   <span className="absolute top-3 left-3 bg-black text-[10px] font-bold px-2.5 py-1 rounded-full">🖼️ صورة</span>
                 </div>
@@ -623,7 +627,7 @@ export default function Home() {
                   <div className="absolute inset-0 bg-black/40" />
                   <div className="absolute inset-0 flex flex-col justify-between p-4">
                     <div className="bg-black border border-white rounded-2xl p-3 mt-6 shadow-xl">
-                      <p dir={isEnglish ? "ltr" : "rtl"} className="text-white font-black text-[19px] leading-tight text-center [text-shadow:0_2px_6px_rgba(0,0,0,1)]">{selectedTopic}</p>
+                      <p dir={isEnglish ? "ltr" : "rtl"} className={`text-white font-black leading-tight text-center [text-shadow:0_2px_6px_rgba(0,0,0,1)] ${selectedTopic.length > 45 ? "text-[15px]" : "text-[19px]"}`}>{selectedTopic}</p>
                     </div>
                     <div className="space-y-2.5">
                       {displayTips.map((t, i) => (
@@ -634,7 +638,7 @@ export default function Home() {
                         </div>
                       ))}
                     </div>
-                    <p className="text-center text-[10px] text-white font-bold [text-shadow:0_1px_3px_rgba(0,0,0,1)]">@ yourpage • Follow for more</p>
+                    <p dir="ltr" className="text-center text-[10px] text-white font-bold [text-shadow:0_1px_3px_rgba(0,0,0,1)]">Follow for more • @ yourpage</p>
                   </div>
                   <span className="absolute top-3 left-3 bg-black text-[10px] font-bold px-2.5 py-1 rounded-full">10 ثواني</span>
                 </div>
