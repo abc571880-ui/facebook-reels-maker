@@ -21,12 +21,6 @@ const VIRAL_HOOKS = [
   { id: "mistake3", type: "❌ غلط شائع", textEn: "Rich people never buy this - why do you?", textAr: "الأغنياء أبداً ما بيشترو هاد - ليش انت بتشتريه؟", tip: "مقارنة" },
   { id: "mistake4", type: "❌ غلط شائع", textEn: "Your bank doesn't want you to know this", textAr: "البنك ما بدو تعرف هاد", tip: "سر" },
   { id: "mistake5", type: "❌ غلط شائع", textEn: "3 things NOT to buy on Black Friday - you'll regret it", textAr: "3 أشياء ما تشتريها بالبلاك فرايدي - رح تندم", tip: "ترند هلأ 🔥" },
-  { id: "travel1", type: "✈️ سفر / صور", textEn: "This place in Sydney costs $0 to visit", textAr: "هاد المكان بسيدني مجاني - $0", tip: "للصور - بيضرب" },
-  { id: "travel2", type: "✈️ سفر / صور", textEn: "POV: You finally visit the place you saved on Instagram", textAr: "POV: أخيراً زرت المكان اللي حفظتو بانستغرام", tip: "للصور - POV" },
-  { id: "travel3", type: "✈️ سفر / صور", textEn: "Don't go to Sydney before watching this", textAr: "لا تروح سيدني قبل ما تشوف هاد", tip: "للصور" },
-  { id: "travel4", type: "✈️ سفر / صور", textEn: "Bucket list vibes - Sydney is unreal", textAr: "سيدني خيال - لازم تزورها", tip: "للصور" },
-  { id: "food1", type: "🍔 أكل", textEn: "This $2 meal tastes better than a $50 restaurant", textAr: "هاد الأكل بـ 2$ أطيب من مطعم بـ 50$", tip: "مقارنة سعر" },
-  { id: "food2", type: "🍔 أكل", textEn: "I made dinner with only 3 ingredients", textAr: "عملت عشا بـ 3 مكونات بس", tip: "بساطة" },
   { id: "mot1", type: "🔥 تحفيز", textEn: "Day 1 of fixing my life - no excuses", textAr: "اليوم 1 من إصلاح حياتي - بدون أعذار", tip: "سلسلة - بيجيب متابعين" },
   { id: "mot2", type: "🔥 تحفيز", textEn: "Nobody is coming to save you - watch this", textAr: "ماحدا جاي ينقذك - شوف هاد", tip: "صدمة" },
   { id: "mot3", type: "🔥 تحفيز", textEn: "Stop working hard - start working like this", textAr: "وقف تشتغل كتير - اشتغل هيك", tip: "عكس المتوقع" },
@@ -41,6 +35,7 @@ const VIRAL_HOOKS = [
   { id: "debate9", type: "💬 جدل - تعليقات", textEn: "How Canadians save $1000 a month", textAr: "كيف الكنديين بيوفرو 1000$ بالشهر", tip: "دولة محددة" },
 ];
 
+// ===== نيشات الريلز فقط - مال / صحة / تقنية / طبخ =====
 const NICHES = [
   { id: "money", name: "المال 💰" },
   { id: "health", name: "الصحة 🥗" },
@@ -105,29 +100,6 @@ const COUNTRIES = [
   { id: "SA", name: "السعودية 🇸🇦", city: "Riyadh, SA", time: "8:00 - 10:00 مساءً", diff: "السعودية نفس توقيتنا", hashtags: "#السعودية #الرياض #جدة #فلوس #استثمار #دخل_اضافي #تجارة #مشاريع #السعودية_اليوم #المال #ثراء #ريادة_اعمال #رؤية_2030 #فلوسي" },
 ];
 
-// ===== 🖼️ كابشن الصورة - مخصص للصور فقط - قصة + سؤال + تفاعل =====
-const PHOTO_CAPTIONS_EN = [
-  (t: string) => `${t}\n\nI took this photo and I still can't believe it's real.\n\nSome places just hit different. You stand there and you forget everything.\n\nIf you could be here right now, who would you bring with you?\nTag them below 👇\n\nSave this for your bucket list - you'll thank me later.\n\nFollow for a new beautiful place every day.`,
-  (t: string) => `${t}\n\nOkay be honest - rate this view 1 to 10 👇\n\nI give it a 100. This is the kind of place that makes you stop scrolling.\n\nWould you wake up early for this view? Yes or No?\nTell me in the comments.\n\nTag someone who needs a trip like this.\nSave it so you don't lose it.`,
-  (t: string) => `${t}\n\nPOV: You finally stop working, you book the ticket, and you end up HERE.\n\nNo filters. No editing. Just real.\n\nWhat's the first thing you'd do if you were here?\nComment below - I read them all.\n\nShare this with your travel buddy.`,
-  (t: string) => `${t}\n\nThis is your sign to book that trip.\n\nStop waiting for the perfect time. There is no perfect time.\n\nIf money wasn't a problem, where would you go first?\nComment your dream destination 👇\n\nSave this post for motivation.\nFollow for daily travel inspiration.`,
-  (t: string) => `${t}\n\nI showed this photo to 3 people and all 3 said the same thing: "Take me there!"\n\nSo here it is. Your next destination.\n\nHave you ever been somewhere like this?\nYes / No - comment below.\n\nTag your best friend and say "We're going!"`,
-  (t: string) => `${t}\n\nUnpopular opinion: The best therapy is a view like this.\n\nNo phone. No stress. Just this.\n\nDo you agree or disagree?\nLet's argue in the comments 😅\n\nSave this if you need a break right now.`,
-];
-// ===== 🖼️ كابشن الصورة بالعربي =====
-const PHOTO_CAPTIONS_AR = [
-  (t: string) => `${t}\n\nأخدت هاي الصورة ولسا مش مصدق انها حقيقية.\n\nفي أماكن بس توقف قدامها بتنسى كل شي.\n\nلو كنت هون هلأ، مين بتاخد معك؟\nمنشنو تحت 👇\n\nاحفظها لقائمة أحلامك - رح تشكرني بعدين.\n\nتابعني - كل يوم مكان جديد بجنن.`,
-  (t: string) => `${t}\n\nبصراحة - قيّم هاد المنظر من 1 لـ 10 👇\n\nأنا بعطيه 100. هاد المنظر اللي بيخليك توقف سكرول.\n\nبتفيق بكير عشان هيك منظر؟ آه أو لا؟\nقلي بالتعليقات.\n\nمنشن حدا محتاج رحلة متل هي.`,
-  (t: string) => `${t}\n\nتخيل: أخيراً وقفت شغل، حجزت تذكرة، وصرت هون.\n\nبدون فلتر. بدون تعديل. حقيقي.\n\nشو أول شي بتعملو إذا كنت هون؟\nاكتب بالتعليقات - بقرأهم كلهم.\n\nابعته لرفيق سفرك.`,
-  (t: string) => `${t}\n\nهاي إشارة الك عشان تحجز هاي الرحلة.\n\nلا تستنى الوقت المثالي. ما في وقت مثالي.\n\nلو المصاري مش مشكلة، وين بتروح أول شي؟\nاكتب وجهة أحلامك 👇\n\nاحفظ هاد البوست عشان يحفزك.`,
-  (t: string) => `${t}\n\nورجيت هاي الصورة لـ 3 أشخاص وكلهم قالو نفس الشي: "خدني لهون!"\n\nفهيها. وجهتك الجاية.\n\nعمرك رحت مكان متل هاد؟\nآه / لا - اكتب بالتعليقات.\n\nمنشن رفيقك وقلو "رايحين!"`,
-  (t: string) => `${t}\n\nرأي غير شعبي: أحسن علاج هو منظر متل هاد.\n\nبدون تلفون. بدون ضغط. بس هاد.\n\nبتوافقني أو لا؟\nخلينا نتخانق بالتعليقات 😅\n\nاحفظها إذا محتاج بريك هلأ.`,
-];
-// ===== هاشتاغات الصور فقط - مختلفة عن الريلز =====
-const PHOTO_HASHTAGS_EN = "#PhotoOfTheDay #TravelPhotography #BeautifulDestinations #Wanderlust #ExploreTheWorld #TravelGram #InstaTravel #NaturePhotography #CityPhotography #TravelInspo #BucketList #VacationVibes #TravelAddict #Sydney #Australia #PhotoLovers #TravelGoals #AmazingPlaces #DiscoverEarth";
-const PHOTO_HASHTAGS_AR = "#صورة_اليوم #تصوير #سفر #سياحة #رحلات #اماكن_جميلة #استكشف_العالم #سيدني #استراليا #شاطئ #طبيعة #سفرتي #رحلتي #تصوير_سفر #اماكن_سياحية #عشاق_السفر #مناظر_طبيعية";
-
-// ===== 🎬 هاشتاغات الريلز فقط - مختلفة عن الصور =====
 const REELS_HASHTAGS_EN = "#facebookreels #viralreels #fyp #reels #viral #trending #moneytok #reelsinstagram #reelitfeelit #explorepage #reelsvideo";
 const REELS_HASHTAGS_AR = "#ريلز #فيسبوك #ترند #فايرل #مال #فلوس #ريلز_انستغرام #اكسبلور";
 
@@ -187,7 +159,6 @@ export default function Home() {
   const [topics, setTopics] = useState<string[]>([]);
   const [usedTopics, setUsedTopics] = useState<string[]>([]);
   const [selectedTopic, setSelectedTopic] = useState("");
-  const [mode, setMode] = useState<"photo" | "video">("photo");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -289,21 +260,11 @@ export default function Home() {
 
   const tips = currentTips;
 
-  // ===== 🖼️ كابشن الصورة - مختلف تماماً عن الريلز =====
-  const getPhotoCaption = () => {
-    const templates = isEnglish ? PHOTO_CAPTIONS_EN : PHOTO_CAPTIONS_AR;
-    const template = templates[Math.floor(Math.random() * templates.length)];
-    const photoTags = isEnglish ? PHOTO_HASHTAGS_EN : PHOTO_HASHTAGS_AR;
-    // كابشن صور: قصة + سؤال + هاشتاغات صور فقط - ما فيه خطوات ولا START
-    return `${template(selectedTopic)}\n\n.\n.\n.\n${photoTags}\n${currentCountry.hashtags}`;
-  };
-
-  // ===== 🎬 كابشن الريلز - مختلف تماماً عن الصورة =====
   const captionVideo = isEnglish
     ? `${selectedTopic} 👇\n\nMost people think you need a lot of money to start.\nTruth is: you just need the right steps.\n\nIn this video I break down 5 simple steps you can start TODAY - even if you have $0 experience.\n\n${tips.map((t,i)=>`Step ${i+1}: ${t}`).join("\n")}\n\nSave this video so you don't lose it.\nShare it with someone who needs to hear this.\nComment "START" and I'll send you the full guide.\n\nFollow for daily money tips - I post every day at 7PM EST.\n\n.\n.\n.\n${currentCountry.hashtags}\n\n${REELS_HASHTAGS_EN}`
     : `${selectedTopic} 👇\n\nأغلب الناس بيفكرو انو لازم يكون معك مصاري كتير عشان تبدأ.\nالحقيقة: انت بس محتاج الخطوات الصح.\n\nبهاد الفيديو شرحتلك 5 خطوات بسيطة بتبلش فيهم اليوم - حتى لو خبرتك صفر.\n\n${tips.map((t,i)=>`الخطوة ${i+1}: ${t}`).join("\n")}\n\nاحفظ الفيديو عشان ما يضيع منك.\nابعته لحدا محتاج يسمع هاد الكلام.\nاكتب "ابدأ" بالتعليقات وببعتلك الدليل الكامل.\n\nتابعني لنصايح يومية عن المال - بنزل كل يوم.\n\n.\n.\n.\n${currentCountry.hashtags}\n\n${REELS_HASHTAGS_AR}`;
 
-  const caption = mode === "photo" ? getPhotoCaption() : captionVideo;
+  const caption = captionVideo;
 
   const copyCaption = () => {
     navigator.clipboard.writeText(caption);
@@ -311,34 +272,14 @@ export default function Home() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // ===== ✅ الصورة بتنزل نظيفة 100% - بدون أي كتابة =====
-  const downloadPhoto = async () => {
-    if (downloading) return;
-    setDownloading(true);
-    try {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080; canvas.height = 1350;
-      const ctx = canvas.getContext("2d")!;
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.src = selectedBg.img;
-      await new Promise<void>((res) => { img.onload = () => res(); img.onerror = () => res(); });
-      ctx.drawImage(img, 0, 0, 1080, 1350);
-      const url = canvas.toDataURL("image/jpeg", 0.95);
-      const a = document.createElement("a");
-      a.href = url; a.download = `photo-${Date.now()}.jpg`;
-      document.body.appendChild(a); a.click(); a.remove();
-    } catch (e) {
-      alert("صار خطأ - جرب صورة تانية");
-    }
-    setDownloading(false);
-  };
-
+  // ===== 🎬 فيديو 10 ثواني كاملة - مصلح =====
   const downloadVideo = async () => {
     if (downloading) return;
     setDownloading(true);
     setDownloadProgress(0);
     try {
+      const TOTAL_DURATION = 10000; // 10 ثواني ثابتة - ما بتتغير
+      const TIME_PER_TIP = 2000; // كل نقطة 2 ثانية - 5 نقاط = 10 ثواني
       const canvas = document.createElement("canvas");
       canvas.width = 1080; canvas.height = 1920;
       const ctx = canvas.getContext("2d")!;
@@ -372,7 +313,6 @@ export default function Home() {
           ctx.fillText(line, 540, 260 + i * 84);
           ctx.fillText(line, 540, 260 + i * 84);
         });
-        const TIME_PER_TIP = 2000;
         const MS_PER_CHAR = 90;
         tips.forEach((tip, i) => {
           const startTime = i * TIME_PER_TIP;
@@ -427,7 +367,7 @@ export default function Home() {
         ctx.fillStyle = "rgba(255,255,255,0.25)";
         ctx.fillRect(0, 1910, 1080, 10);
         ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 1910, 1080 * (time / 10000), 10);
+        ctx.fillRect(0, 1910, 1080 * (time / TOTAL_DURATION), 10);
       };
       const stream = (canvas as any).captureStream(30);
       const recorder = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9" });
@@ -438,10 +378,13 @@ export default function Home() {
       const start = performance.now();
       const tick = () => {
         const elapsed = performance.now() - start;
-        drawFrame(elapsed);
-        setDownloadProgress(Math.min(100, Math.round(elapsed / 100)));
-        if (elapsed < 10000) requestAnimationFrame(tick);
-        else recorder.stop();
+        drawFrame(Math.min(elapsed, TOTAL_DURATION));
+        setDownloadProgress(Math.min(100, Math.round(elapsed / TOTAL_DURATION * 100)));
+        if (elapsed < TOTAL_DURATION) requestAnimationFrame(tick);
+        else {
+          drawFrame(TOTAL_DURATION);
+          recorder.stop();
+        }
       };
       requestAnimationFrame(tick);
       await stopped;
@@ -466,22 +409,15 @@ export default function Home() {
       <div className="w-full max-w-[520px] bg-black text-white min-h-screen px-5 py-7 shadow-2xl border-x border-zinc-800">
         <div className="text-center mb-8">
           <div className="text-4xl mb-2">🎬</div>
-          <h1 className="text-[26px] font-black leading-tight">صانع محتوى فيسبوك</h1>
-          <p className="text-zinc-400 text-[13px] mt-2">صور نظيفة + ريلز - كابشن مختلف لكل واحد 💵</p>
+          <h1 className="text-[26px] font-black leading-tight">صانع ريلز فيسبوك</h1>
+          <p className="text-zinc-400 text-[13px] mt-2">فيديو 10 ثواني - 5 نقاط بتنكتب 🎬</p>
+          <a href="/photos" className="block w-full bg-yellow-400 text-black font-black py-4 rounded-2xl text-center mt-5">
+            🖼️ روح لصفحة الصور - صور نظيفة للبونص 💵
+          </a>
+          <p className="text-[11px] text-zinc-500 mt-2">الصور صارت بصفحة لحالها - نيشاتها سفر / أكل / طبيعة</p>
         </div>
         <div className="mb-7">
-          <p className="text-[14px] font-bold mb-3">🎯 شو بدك تعمل؟</p>
-          <div className="grid grid-cols-2 gap-3">
-            <button onClick={() => setMode("photo")} className={`py-4 px-3 rounded-2xl text-[15px] font-black transition-all ${mode === "photo" ? "bg-yellow-400 text-black shadow-lg shadow-yellow-400/20 scale-[1.02]" : "bg-zinc-900 text-white border border-zinc-800"}`}>
-              🖼️ صورة نظيفة<br/><span className="text-[11px] font-bold opacity-70">كابشن قصة + سؤال</span>
-            </button>
-            <button onClick={() => setMode("video")} className={`py-4 px-3 rounded-2xl text-[15px] font-black transition-all ${mode === "video" ? "bg-yellow-400 text-black shadow-lg shadow-yellow-400/20 scale-[1.02]" : "bg-zinc-900 text-white border border-zinc-800"}`}>
-              🎬 فيديو ريلز<br/><span className="text-[11px] font-bold opacity-70">كابشن 5 خطوات + START</span>
-            </button>
-          </div>
-        </div>
-        <div className="mb-7">
-          <p className="text-[14px] font-bold mb-3">🎯 اختار النيش</p>
+          <p className="text-[14px] font-bold mb-3">🎯 نيش الريلز - شو بدك تشرح؟</p>
           <div className="grid grid-cols-2 gap-3">
             {NICHES.map(n => (
               <button key={n.id} onClick={() => { setNiche(n.id); setTopics([]); setSelectedTopic(""); }}
@@ -510,7 +446,7 @@ export default function Home() {
 
         <div className="mb-7 bg-gradient-to-b from-red-900/30 to-zinc-900 border border-red-500/30 rounded-3xl p-5">
           <h3 className="font-black text-[16px] mb-1">🔥 هوكات فيرال - بتجيب ملايين</h3>
-          <p className="text-[12px] text-zinc-400 mb-3">الهوك هون للكابشن - مش جوا الصورة. كبس وحدة وبيصير عنوان الكابشن</p>
+          <p className="text-[12px] text-zinc-400 mb-3">هوكات مجربة - Loop + Wait For It + غلط شائع - كبس وحدة وبيصير عنوان الريلز</p>
           <div className="flex gap-2 overflow-x-auto pb-2 mb-3">
             {viralTypes.map(t => (
               <button key={t} onClick={() => setViralFilter(t)} className={`shrink-0 px-3 py-2 rounded-full text-[12px] font-bold ${viralFilter === t ? "bg-red-500 text-white" : "bg-zinc-800"}`}>{t}</button>
@@ -556,7 +492,7 @@ export default function Home() {
         {selectedTopic && (
           <>
             <div className="mb-8">
-              <h3 className="font-bold text-[15px] mb-3">🖼️ اختار صورة - لا نهائية ♾️ ({backgrounds.length} صورة)</h3>
+              <h3 className="font-bold text-[15px] mb-3">🖼️ اختار خلفية الريلز - لا نهائية ♾️ ({backgrounds.length})</h3>
               <div className="grid grid-cols-3 gap-3">
                 {backgrounds.map(b => (
                   <button key={b.id} onClick={() => setSelectedBg(b)} className="relative rounded-2xl overflow-hidden aspect-[4/5] border border-zinc-800">
@@ -566,84 +502,62 @@ export default function Home() {
                 ))}
               </div>
               <div className="flex gap-2 mt-3">
-                <button onClick={loadMorePhotos} className="flex-1 bg-zinc-800 py-3 rounded-xl text-[13px] font-bold">⬇️ جيب 12 صورة جديدة - ما بيخلصو</button>
-                <button onClick={shufflePhotos} className="flex-1 bg-yellow-400 text-black py-3 rounded-xl text-[13px] font-black">🎲 صور عشوائية جديدة كلياً</button>
+                <button onClick={loadMorePhotos} className="flex-1 bg-zinc-800 py-3 rounded-xl text-[13px] font-bold">⬇️ جيب 12 خلفية جديدة</button>
+                <button onClick={shufflePhotos} className="flex-1 bg-yellow-400 text-black py-3 rounded-xl text-[13px] font-black">🎲 خلفيات عشوائية جديدة</button>
               </div>
-              <p className="text-[11px] text-zinc-500 text-center mt-2">كبس وحدة بتجيبلك 12 جداد - تقدر تعمل 1000 صورة باليوم ♾️</p>
             </div>
-            {mode === "video" && (
-              <div className="mb-6 bg-zinc-900 border border-zinc-800 rounded-3xl p-5">
-                <h3 className="font-bold text-[15px] mb-3">✍️ المعاينة - شوف كيف بتنكتب:</h3>
-                <div className="space-y-2 min-h-[140px]">
-                  {displayTips.map((t,i) => (
-                    <div key={i} className={`flex gap-2 items-center text-[13px] p-2 rounded-xl ${typingIndex === i ? "bg-white/10 border border-white/40" : ""}`}>
-                      <span className="bg-white text-black font-black w-6 h-6 rounded-full flex items-center justify-center text-[11px] shrink-0">{i+1}</span>
-                      <span className="text-white font-bold">{t}{typingIndex === i && <span className="text-white animate-pulse text-[16px]">|</span>}</span>
-                    </div>
-                  ))}
-                  {displayTips.length === 0 && <p className="text-zinc-500 text-[12px]">جاري الكتابة... ⌨️</p>}
-                </div>
-                <button onClick={() => startTypingPreview(currentTips)} className="w-full bg-zinc-800 py-2.5 rounded-xl text-[12px] font-bold mt-3">↻ إعادة الكتابة من الأول</button>
-              </div>
-            )}
-            <div className="flex justify-center mb-5">
-              {mode === "photo" ? (
-                <div className="w-[280px] aspect-[4/5] rounded-[24px] overflow-hidden relative shadow-2xl border border-zinc-700 bg-black">
-                  <img src={selectedBg.img} className="absolute inset-0 w-full h-full object-cover" alt="" />
-                  <span className="absolute top-3 left-3 bg-black text-[10px] font-bold px-2.5 py-1 rounded-full">🖼️ صورة نظيفة - بدون كتابة ✅</span>
-                </div>
-              ) : (
-                <div className="w-[280px] aspect-[9/16] rounded-[28px] overflow-hidden relative shadow-2xl border border-zinc-700 bg-black">
-                  <img src={selectedBg.img} className="absolute inset-0 w-full h-full object-cover" alt="" />
-                  <div className="absolute inset-0 bg-black/40" />
-                  <div className="absolute inset-0 flex flex-col justify-between p-4">
-                    <div className="bg-black border border-white rounded-2xl p-3 mt-6 shadow-xl">
-                      <p dir={isEnglish ? "ltr" : "rtl"} className={`text-white font-black leading-tight text-center [text-shadow:0_2px_6px_rgba(0,0,0,1)] ${selectedTopic.length > 45 ? "text-[15px]" : "text-[19px]"}`}>{selectedTopic}</p>
-                    </div>
-                    <div className="space-y-2.5">
-                      {displayTips.map((t, i) => (
-                        <div key={i} dir={isEnglish ? "ltr" : "rtl"} className={`flex items-center gap-3 bg-black rounded-2xl px-4 py-3 shadow-xl ${typingIndex === i ? "border-2 border-white" : "border border-white/80"}`}>
-                          <span className="text-white text-[13px] font-black tracking-wider shrink-0 w-7 text-center">0{i + 1}</span>
-                          <span className="w-px h-6 bg-white shrink-0"></span>
-                          <span className="text-white text-[13px] font-bold leading-snug text-left [text-shadow:0_2px_4px_rgba(0,0,0,1)]">{t}{typingIndex === i && <span className="text-white animate-pulse">|</span>}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="text-center text-[10px] text-white font-bold [text-shadow:0_1px_3px_rgba(0,0,0,1)]">Follow for more</p>
+            <div className="mb-6 bg-zinc-900 border border-zinc-800 rounded-3xl p-5">
+              <h3 className="font-bold text-[15px] mb-3">✍️ المعاينة - شوف كيف بتنكتب:</h3>
+              <div className="space-y-2 min-h-[140px]">
+                {displayTips.map((t,i) => (
+                  <div key={i} className={`flex gap-2 items-center text-[13px] p-2 rounded-xl ${typingIndex === i ? "bg-white/10 border border-white/40" : ""}`}>
+                    <span className="bg-white text-black font-black w-6 h-6 rounded-full flex items-center justify-center text-[11px] shrink-0">{i+1}</span>
+                    <span className="text-white font-bold">{t}{typingIndex === i && <span className="text-white animate-pulse text-[16px]">|</span>}</span>
                   </div>
-                  <span className="absolute top-3 left-3 bg-black text-[10px] font-bold px-2.5 py-1 rounded-full">10 ثواني</span>
-                </div>
-              )}
-            </div>
-            {mode === "photo" && (
-              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-3 mb-3 text-center">
-                <p className="text-[13px] font-bold">📝 الهوك رح ينزل بالكابشن - مش جوا الصورة</p>
-                <p dir={isEnglish ? "ltr" : "rtl"} className="text-[12px] text-yellow-300 mt-1">{selectedTopic}</p>
+                ))}
+                {displayTips.length === 0 && <p className="text-zinc-500 text-[12px]">جاري الكتابة... ⌨️</p>}
               </div>
-            )}
-            {mode === "photo" ? (
-              <button onClick={downloadPhoto} disabled={downloading} className="w-full bg-yellow-400 text-black font-black py-4 rounded-2xl mb-2 shadow-lg shadow-yellow-400/20 active:scale-[0.98] transition-all disabled:opacity-70">
-                {downloading ? "⏳ جاري توليد الصورة..." : "🖼️ تحميل صورة نظيفة - جاهزة للربح 💵"}
-              </button>
-            ) : (
-              <button onClick={downloadVideo} disabled={downloading} className="w-full bg-green-500 font-black py-4 rounded-2xl mb-2 shadow-lg shadow-green-500/20 active:scale-[0.98] transition-all disabled:opacity-70">
-                {downloading ? `⏳ جاري توليد الفيديو... ${downloadProgress}%` : "⬇️ تحميل فيديو - 10 ثواني"}
-              </button>
-            )}
-            {downloading && mode === "video" && (
+              <button onClick={() => startTypingPreview(currentTips)} className="w-full bg-zinc-800 py-2.5 rounded-xl text-[12px] font-bold mt-3">↻ إعادة الكتابة من الأول</button>
+            </div>
+            <div className="flex justify-center mb-5">
+              <div className="w-[280px] aspect-[9/16] rounded-[28px] overflow-hidden relative shadow-2xl border border-zinc-700 bg-black">
+                <img src={selectedBg.img} className="absolute inset-0 w-full h-full object-cover" alt="" />
+                <div className="absolute inset-0 bg-black/40" />
+                <div className="absolute inset-0 flex flex-col justify-between p-4">
+                  <div className="bg-black border border-white rounded-2xl p-3 mt-6 shadow-xl">
+                    <p dir={isEnglish ? "ltr" : "rtl"} className={`text-white font-black leading-tight text-center [text-shadow:0_2px_6px_rgba(0,0,0,1)] ${selectedTopic.length > 45 ? "text-[15px]" : "text-[19px]"}`}>{selectedTopic}</p>
+                  </div>
+                  <div className="space-y-2.5">
+                    {displayTips.map((t, i) => (
+                      <div key={i} dir={isEnglish ? "ltr" : "rtl"} className={`flex items-center gap-3 bg-black rounded-2xl px-4 py-3 shadow-xl ${typingIndex === i ? "border-2 border-white" : "border border-white/80"}`}>
+                        <span className="text-white text-[13px] font-black tracking-wider shrink-0 w-7 text-center">0{i + 1}</span>
+                        <span className="w-px h-6 bg-white shrink-0"></span>
+                        <span className="text-white text-[13px] font-bold leading-snug text-left [text-shadow:0_2px_4px_rgba(0,0,0,1)]">{t}{typingIndex === i && <span className="text-white animate-pulse">|</span>}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-center text-[10px] text-white font-bold [text-shadow:0_1px_3px_rgba(0,0,0,1)]">Follow for more</p>
+                </div>
+                <span className="absolute top-3 left-3 bg-black text-[10px] font-bold px-2.5 py-1 rounded-full">10 ثواني ✅</span>
+              </div>
+            </div>
+            <button onClick={downloadVideo} disabled={downloading} className="w-full bg-green-500 font-black py-4 rounded-2xl mb-2 shadow-lg shadow-green-500/20 active:scale-[0.98] transition-all disabled:opacity-70">
+              {downloading ? `⏳ جاري توليد الفيديو... ${downloadProgress}%` : "⬇️ تحميل فيديو - 10 ثواني كاملة"}
+            </button>
+            {downloading && (
               <div className="w-full h-2 bg-zinc-800 rounded-full mb-6 overflow-hidden">
                 <div className="h-full bg-green-500 transition-all" style={{ width: `${downloadProgress}%` }} />
               </div>
             )}
             {!downloading && <div className="h-6 mb-2" />}
-            <p className="text-[11px] text-zinc-500 text-center -mt-2 mb-6">{mode === "photo" ? "الصورة بتنزل JPG نظيفة - بدون أي نص - انشرها كمنشور عادي ✅" : "الفيديو بينزل .webm - فيسبوك بيقبلها عادي ✅"}</p>
+            <p className="text-[11px] text-zinc-500 text-center -mt-2 mb-6">الفيديو بينزل .webm - 10 ثواني - فيسبوك بيقبلها عادي ✅</p>
             <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 mb-5">
-              <h4 className="font-bold mb-3">{mode === "photo" ? "📝 كابشن الصورة - قصة + سؤال 📸" : "📝 كابشن الريلز - 5 خطوات 🎬"}</h4>
+              <h4 className="font-bold mb-3">📝 كابشن الريلز - 5 خطوات 🎬</h4>
               <p dir={isEnglish ? "ltr" : "rtl"} className="text-[13px] text-zinc-300 whitespace-pre-line leading-relaxed text-left">{caption}</p>
               <button onClick={copyCaption} className="w-full bg-green-600 py-4 rounded-2xl mt-4 font-bold text-[15px] active:scale-[0.98] transition-all shadow-lg shadow-green-600/20">
-                {copied ? "✅ تم النسخ! الصقو بفيسبوك" : mode === "photo" ? "📋 نسخ كابشن الصورة + هاشتاغات الصور" : "📋 نسخ كابشن الريلز + هاشتاغات الريلز"}
+                {copied ? "✅ تم النسخ! الصقو بفيسبوك" : "📋 نسخ كابشن الريلز + هاشتاغات الريلز"}
               </button>
-              <p className="text-[11px] text-zinc-500 mt-3 text-center">{mode === "photo" ? `كابشن صور: قصة + سؤال + منشن - هاشتاغات صور - مستهدف لـ ${currentCountry.city} 🎯` : `كابشن ريلز: 5 خطوات + اكتب START - هاشتاغات ريلز - مستهدف لـ ${currentCountry.city} 🎯`}</p>
+              <p className="text-[11px] text-zinc-500 mt-3 text-center">كابشن ريلز: 5 خطوات + اكتب START - هاشتاغات ريلز - مستهدف لـ {currentCountry.city} 🎯</p>
             </div>
             <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 mb-5">
               <h4 className="font-bold mb-2">📍 وين تحط اللوكيشن؟</h4>
@@ -652,35 +566,20 @@ export default function Home() {
               <p className="text-[12px] bg-yellow-900/40 text-yellow-200 p-3 rounded-xl mt-3">⚠️ مهم: لا تشغل GPS وانت بتنشر - حط اللوكيشن يدوياً</p>
             </div>
             <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 mb-7">
-              <h4 className="font-bold mb-3">✍️ كيف تنشر {mode === "photo" ? "الصورة؟" : "على فيس ريلز؟"}</h4>
+              <h4 className="font-bold mb-3">✍️ كيف تنشر على فيس ريلز؟</h4>
               <div className="space-y-2.5 text-[13px] text-zinc-300 leading-relaxed">
-                {mode === "photo" ? (
-                  <>
-                    <p>1. افتح فيسبوك → اضغط + → Post / منشور عادي - مش ريلز</p>
-                    <p>2. ارفع الصورة النظيفة اللي حملتها من هون</p>
-                    <p>3. الصق كابشن الصورة - قصة + سؤال + هاشتاغات صور</p>
-                    <p>4. Add Location → {currentCountry.city}</p>
-                    <p>5. Audience → Public</p>
-                    <p>6. لا تحط رابط بالكابشن</p>
-                    <p>7. انشر بالوقت اللي تحت</p>
-                    <p>8. انشر 3-5 صور باليوم - مو ورا بعض، بين كل وحدة ساعة</p>
-                  </>
-                ) : (
-                  <>
-                    <p>1. افتح فيسبوك → اضغط + → Reels</p>
-                    <p>2. ارفع الفيديو اللي حملته من هون</p>
-                    <p>3. الصق كابشن الريلز - 5 خطوات + هاشتاغات ريلز</p>
-                    <p>4. Add Location → {currentCountry.city}</p>
-                    <p>5. Audience → Public</p>
-                    <p>6. لا تحط رابط بالكابشن</p>
-                    <p>7. انشر بالوقت اللي تحت</p>
-                    <p>8. ضيف الأغنية من داخل الفيس - عشان ما يجيك حقوق</p>
-                  </>
-                )}
+                <p>1. افتح فيسبوك → اضغط + → Reels</p>
+                <p>2. ارفع الفيديو اللي حملته من هون - 10 ثواني</p>
+                <p>3. الصق كابشن الريلز - 5 خطوات + هاشتاغات ريلز</p>
+                <p>4. Add Location → {currentCountry.city}</p>
+                <p>5. Audience → Public</p>
+                <p>6. لا تحط رابط بالكابشن</p>
+                <p>7. انشر بالوقت اللي تحت</p>
+                <p>8. ضيف الأغنية من داخل الفيس - عشان ما يجيك حقوق</p>
               </div>
               <p className="text-[12px] text-zinc-400 mt-4 pt-3 border-t border-zinc-800">🕐 أفضل وقت: {currentCountry.time} | {currentCountry.diff}</p>
             </div>
-            <button onClick={() => { setTopics([]); setSelectedTopic(""); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="w-full bg-zinc-800 border border-zinc-700 py-3.5 rounded-2xl font-bold mb-2 active:scale-[0.98] transition-all">🔄 ابدأ محتوى جديد</button>
+            <button onClick={() => { setTopics([]); setSelectedTopic(""); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="w-full bg-zinc-800 border border-zinc-700 py-3.5 rounded-2xl font-bold mb-2 active:scale-[0.98] transition-all">🔄 ابدأ ريلز جديد</button>
           </>
         )}
       </div>
